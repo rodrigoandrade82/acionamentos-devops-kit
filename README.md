@@ -1,22 +1,27 @@
 # acionamentos-devops-kit
 
-Kit para registrar, investigar e encerrar acionamentos de DevOps, SRE e Infra direto no Git: uma pasta por caso,
-modelo fixo de 11 arquivos, validação automática e regras claras para quem trabalha com IA.
+**Gestão de acionamentos de DevOps, SRE e Infraestrutura, com rastreabilidade do problema à solução.**
+
+O kit padroniza o registro, a investigação e o encerramento de cada acionamento em um repositório Git. Evidências,
+decisões, custos e aprovações ficam documentados e auditáveis, com validação automática e diretrizes para o uso
+responsável de IA.
+
+**[Manual de uso](docs/manual.md)** · [Início rápido](#início-rápido) · [Exemplos](#exemplos) · [Uso comercial](#licença-e-uso-comercial)
 
 > Os casos deste repositório (`DEMO-*`) são **fictícios**. Ele é um modelo: para registrar casos reais, use uma
 > cópia **privada**.
 
-## Por que usar
+## Benefícios
 
-- **Nada se perde.** Problema, evidências, análise, correção e validação ficam no mesmo lugar, com histórico.
-- **Dá para retomar.** O `08-retomada.md` diz onde o caso parou e qual é o próximo passo.
-- **Custo só com aprovação.** O validador reprova o caso com gasto novo sem autorização registrada.
-- **Menos risco de vazar segredo.** Há verificação local (hook `pre-push`) e no CI, com `gitleaks` como segunda camada.
-- **IA com limites.** O `AGENTS.md` define o que Claude, Codex ou outra ferramenta pode fazer; decisões são humanas.
+- **Histórico completo.** Problema, evidências, análise, correção e validação reunidos em um só lugar e versionados.
+- **Continuidade.** O `08-retomada.md` registra a situação do caso e o próximo passo, o que facilita a troca de turno.
+- **Controle de custos.** A validação reprova casos com gasto novo sem autorização registrada.
+- **Segurança.** Verificação de segredos antes do push e no CI, com `gitleaks` como segunda camada.
+- **Governança de IA.** O `AGENTS.md` define os limites de atuação de Claude, Codex e outras ferramentas; as decisões são humanas.
 
 ## Início rápido
 
-Você precisa de Git e PowerShell 7 ou mais novo (`pwsh`), no Windows, Linux ou macOS.
+Pré-requisitos: Git e PowerShell 7 ou superior (`pwsh`), no Windows, Linux ou macOS.
 
 ```powershell
 git clone <url-da-sua-copia-privada>
@@ -39,7 +44,7 @@ A chave segue o formato do Jira (`ABC-123`), mas nenhum script acessa o Jira. Pa
 | [Erro 502 na loja](acionamentos/2026-12-07_loja-web_demo-1/01-problema.md) | Incidente encerrado, com aprendizado promovido à [base de conhecimento](base-conhecimento/09-Troubleshooting/01-erro-502-keep-alive.md) |
 | [Volumes sem uso](acionamentos/2026-12-14_volumes-sem-uso_demo-2/01-problema.md) | Redução de custo em andamento, à espera de uma decisão humana |
 
-## Como um caso anda
+## Ciclo de vida de um acionamento
 
 1. **Abrir:** `criar-acionamento.ps1` gera os 11 arquivos.
 2. **Entender:** `01-problema`, `02-contexto` e `03-evidencias`.
@@ -56,7 +61,7 @@ A chave segue o formato do Jira (`ABC-123`), mas nenhum script acessa o Jira. Pa
 | `base-conhecimento/` | O que serve para outros casos, já sanitizado |
 | `templates/` | Modelos dos arquivos |
 | `scripts/` | Automação e validação |
-| `docs/` | Evidências, promoção à base, auditoria e relatório mensal |
+| `docs/` | [Manual de uso](docs/manual.md), evidências, promoção à base, auditoria e relatório mensal |
 | `auditorias/`, `relatorios/` | Revisões e relatórios gerados |
 
 ## Scripts
@@ -74,7 +79,7 @@ A chave segue o formato do Jira (`ABC-123`), mas nenhum script acessa o Jira. Pa
 | `fechamento-semanal` | Checklist da semana; use `-SemOrca` se você não usa o Orca |
 | `doctor`, `instalar-hooks`, `tests/smoke` | Ambiente e testes |
 
-## Adapte à sua equipe
+## Personalização
 
 - **Donos:** troque o usuário em `.github/CODEOWNERS`.
 - **Custos:** os papéis e o limite de US$ 25 por mês ficam em `scripts/validate-acionamentos.ps1`.
@@ -83,7 +88,7 @@ A chave segue o formato do Jira (`ABC-123`), mas nenhum script acessa o Jira. Pa
 
 ## Licença e uso comercial
 
-O código é aberto para leitura, estudo, testes e uso não comercial, sob a
+O código está disponível para leitura, estudo, testes e uso não comercial, sob a
 [PolyForm Noncommercial 1.0.0](LICENSE). Ela não permite vender o kit nem usá-lo na operação de uma empresa.
 
 **Quer usar na sua empresa?** A RFSA CloudOps oferece licença comercial, implantação, personalização, treinamento e
