@@ -39,7 +39,7 @@ Cada pessoa, na própria máquina:
 Os casos `DEMO-*` servem de referência. Quando não precisar mais deles, apague as pastas, remova os links no `README.md`
 e na `base-conhecimento/`, e gere o índice de novo.
 
-O uso na operação de uma empresa exige licença comercial. Veja o [README](../README.md#licença-e-uso-comercial).
+Vai usar na sua empresa? Entre em contato para combinar o licenciamento: veja [Licença e contato](../README.md#licença-e-contato).
 
 ## 3. Um incidente, passo a passo
 
