@@ -39,6 +39,12 @@ A chave segue o formato do Jira (`ABC-123`), mas nenhum script acessa o Jira. Pa
 
 ## Exemplos
 
+| Relatório do incidente | Relatório de custos |
+|---|---|
+| ![Relatório do incidente fictício: status resolvido e resumo executivo](docs/imagens/relatorio-incidente.png) | ![Relatório de custos fictício: economia de US$ 48 por mês](docs/imagens/relatorio-custos.png) |
+
+Relatórios gerados a partir dos casos fictícios abaixo.
+
 | Caso | O que mostra |
 |---|---|
 | [Erro 502 na loja](acionamentos/2026-12-07_loja-web_demo-1/01-problema.md) | Incidente encerrado, com aprendizado promovido à [base de conhecimento](base-conhecimento/09-Troubleshooting/01-erro-502-keep-alive.md) |
