@@ -3,6 +3,8 @@ name: Documental
 on:
   # Sem filtro de paths: o check é obrigatório no ruleset e precisa reportar em todo PR.
   pull_request:
+  push:
+    branches: [main]
 
 permissions:
   contents: read
