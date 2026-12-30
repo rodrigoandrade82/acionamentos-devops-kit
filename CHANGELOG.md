@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.1.0] - Não publicado
+## [0.1.0] - 2026-12-30
 
 - Modelo de acionamento com 11 arquivos, templates e scripts de criação, validação, encerramento e reabertura.
 - Verificação de segredos e de arquivos proibidos no `pre-push` e no CI.
