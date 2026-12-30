@@ -85,3 +85,7 @@ A chave segue o formato do Jira (`ABC-123`), mas nenhum script acessa o Jira. Pa
 
 Abra uma branch a partir de `main`, rode `./scripts/tests/smoke.ps1` e envie um PR. Nunca inclua dados reais de
 empresas, clientes ou ambientes.
+
+## Mantenedor
+
+Mantido por **RFSA CloudOps LTDA** (CNPJ 65.280.415/0001-01).
