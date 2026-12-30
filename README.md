@@ -6,7 +6,7 @@ O kit padroniza o registro, a investigação e o encerramento de cada acionament
 decisões, custos e aprovações ficam documentados e auditáveis, com validação automática e diretrizes para o uso
 responsável de IA.
 
-**[Manual de uso](docs/manual.md)** · [Início rápido](#início-rápido) · [Exemplos](#exemplos) · [Uso comercial](#licença-e-uso-comercial)
+**[Manual de uso](docs/manual.md)** · [Início rápido](#início-rápido) · [Exemplos](#exemplos) · [Licença e contato](#licença-e-contato)
 
 > Os casos deste repositório (`DEMO-*`) são **fictícios**. Ele é um modelo: para registrar casos reais, use uma
 > cópia **privada**.
@@ -38,6 +38,12 @@ A chave segue o formato do Jira (`ABC-123`), mas nenhum script acessa o Jira. Pa
 `DEVOPS_JIRA_BASE_URL`, por exemplo `https://sua-org.atlassian.net`.
 
 ## Exemplos
+
+| Relatório do incidente | Relatório de custos |
+|---|---|
+| ![Relatório do incidente fictício: status resolvido e resumo executivo](docs/imagens/relatorio-incidente.png) | ![Relatório de custos fictício: economia de US$ 48 por mês](docs/imagens/relatorio-custos.png) |
+
+Relatórios gerados a partir dos casos fictícios abaixo.
 
 | Caso | O que mostra |
 |---|---|
@@ -86,13 +92,14 @@ A chave segue o formato do Jira (`ABC-123`), mas nenhum script acessa o Jira. Pa
 - **Relatório mensal:** só é agendado se a variável `RELATORIO_RESPONSAVEIS` existir no GitHub Actions.
 - **Regras:** o `AGENTS.md` é a fonte única, para pessoas e IAs.
 
-## Licença e uso comercial
+## Licença e contato
 
-O código está disponível para leitura, estudo, testes e uso não comercial, sob a
-[PolyForm Noncommercial 1.0.0](LICENSE). Ela não permite vender o kit nem usá-lo na operação de uma empresa.
+Fique à vontade para explorar, estudar, testar e adaptar o kit em projetos não comerciais. Os termos completos estão na
+licença [PolyForm Noncommercial 1.0.0](LICENSE).
 
-**Quer usar na sua empresa?** A RFSA CloudOps oferece licença comercial, implantação, personalização, treinamento e
-suporte. Escreva para [rodrigo.andrade@rfsacloudops.com.br](mailto:rodrigo.andrade@rfsacloudops.com.br).
+**Quer usar na sua empresa ou personalizar para a sua equipe?** Vamos conversar: escreva para
+[rodrigo.andrade@rfsacloudops.com.br](mailto:rodrigo.andrade@rfsacloudops.com.br). Ajudamos com o licenciamento, a
+implantação, as adaptações e o treinamento.
 
 ## Contribuir
 
