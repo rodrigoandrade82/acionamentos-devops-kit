@@ -81,10 +81,18 @@ A chave segue o formato do Jira (`ABC-123`), mas nenhum script acessa o Jira. Pa
 - **Relatório mensal:** só é agendado se a variável `RELATORIO_RESPONSAVEIS` existir no GitHub Actions.
 - **Regras:** o `AGENTS.md` é a fonte única, para pessoas e IAs.
 
+## Licença e uso comercial
+
+O código é aberto para leitura, estudo, testes e uso não comercial, sob a
+[PolyForm Noncommercial 1.0.0](LICENSE). Ela não permite vender o kit nem usá-lo na operação de uma empresa.
+
+**Quer usar na sua empresa?** A RFSA CloudOps oferece licença comercial, implantação, personalização, treinamento e
+suporte. Escreva para [rodrigo.andrade@rfsacloudops.com.br](mailto:rodrigo.andrade@rfsacloudops.com.br).
+
 ## Contribuir
 
-Abra uma branch a partir de `main`, rode `./scripts/tests/smoke.ps1` e envie um PR. Nunca inclua dados reais de
-empresas, clientes ou ambientes.
+Sugestões e problemas são bem-vindos nas issues. Como o kit também tem licença comercial, combine antes de enviar um PR.
+Nunca inclua dados reais de empresas, clientes ou ambientes.
 
 ## Mantenedor
 
