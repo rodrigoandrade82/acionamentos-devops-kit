@@ -1,0 +1,53 @@
+name: Documental
+
+on:
+  # Sem filtro de paths: o check é obrigatório no ruleset e precisa reportar em todo PR.
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: documental-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate repository governance
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      # Actions de terceiros ficam fixadas por SHA de commit (a tag é mutável); o comentário registra a versão.
+      # O Dependabot (.github/dependabot.yml) propõe as atualizações por PR.
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Validate acionamentos
+        shell: pwsh
+        run: ./scripts/validate-acionamentos.ps1 -RootPath ./acionamentos -SummaryOnly
+
+      - name: Validate repository hygiene
+        shell: pwsh
+        run: ./scripts/validate-repository-hygiene.ps1 -RootPath . -ValidateLinks
+
+      # Segunda camada de detecção de segredos. Binário oficial (MIT) com versão e SHA-256 fixados;
+      # config em .gitleaks.toml (baseline opcional em .gitleaksignore). Varre o histórico completo (fetch-depth: 0).
+      # O Dependabot não atualiza este binário: para subir a versão, troque GITLEAKS_VERSION e GITLEAKS_SHA256
+      # (hash do gitleaks_<versão>_linux_x64.tar.gz no arquivo checksums.txt da release) e rode o gitleaks localmente.
+      - name: Gitleaks (varredura de segredos)
+        env:
+          GITLEAKS_VERSION: "8.30.1"
+          GITLEAKS_SHA256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+        run: |
+          set -euo pipefail
+          curl -sSfL -o "$RUNNER_TEMP/gitleaks.tar.gz" "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  ${RUNNER_TEMP}/gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git . --config .gitleaks.toml --redact=100 --no-banner
+
+      - name: Smoke test dos scripts
+        shell: pwsh
+        run: ./scripts/tests/smoke.ps1

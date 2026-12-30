@@ -1,0 +1,70 @@
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores e ferramentas locais
+.vscode/
+.idea/
+.claude/settings.local.json
+base-conhecimento/.obsidian/workspace.json
+base-conhecimento/.obsidian/workspace-mobile.json
+__pycache__/
+*.pyc
+
+# Segredos e material criptográfico
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+*.csr
+kubeconfig
+kubeconfig.*
+credentials
+credentials.*
+secrets.yaml
+secrets.yml
+**/*credential-report*.csv
+**/*credential-report*.json
+**/*github-secret-scanning*.json
+
+# Infraestrutura e build
+**/.terraform/
+**/*.tfstate
+**/*.tfstate.*
+**/*.tfvars
+**/crash.log
+**/crash.*.log
+**/node_modules/
+**/bin/
+**/obj/
+**/dist/
+**/build/
+**/.cache/
+**/coverage/
+
+# Logs e temporários
+*.log
+logs/
+*.tmp
+*.temp
+*.bak
+*.swp
+
+# Acionamentos: só evidencias/ e aprovacao/ sobem; trabalho/ e tudo o mais em anexos/ fica local
+acionamentos/*/anexos/*
+!acionamentos/*/anexos/evidencias/
+# Subpastas chamadas logs/ dentro de evidencias/ guardam .md permitidos (a allowlist já barra o resto)
+!acionamentos/*/anexos/evidencias/**/logs/
+!acionamentos/*/anexos/aprovacao/
+!acionamentos/*/anexos/.gitkeep
+acionamentos/*/anexos/trabalho/
+
+# Relatórios são gerados por scripts/gerar-relatorios.ps1
+relatorios/*
+!relatorios/.gitkeep
+!relatorios/README.md

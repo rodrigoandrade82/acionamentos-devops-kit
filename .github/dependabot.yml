@@ -1,0 +1,12 @@
+# Atualizações de versão das GitHub Actions usadas nos workflows (fixadas por SHA).
+# Cada atualização chega como PR e passa pelo mesmo CI (check "Validate repository governance").
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "ci"
+      include: "scope"

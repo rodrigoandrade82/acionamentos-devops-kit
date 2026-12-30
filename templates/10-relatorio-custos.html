@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{DESCRICAO_RELATORIO}}">
+  <title>{{TITLE}} · Custos</title>
+  <style>
+    :root {
+      --navy: #10233f;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --green: #15803d;
+      --green-soft: #f0fdf4;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --red: #b91c1c;
+      --red-soft: #fff7f7;
+      --ink: #172033;
+      --muted: #64748b;
+      --line: #dbe4ef;
+      --bg: #f4f7fb;
+      --white: #ffffff;
+      --focus: #0f766e;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    a { color: var(--blue); }
+    a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Consolas, "Courier New", monospace; }
+
+    .container {
+      width: min(100% - 32px, 1160px);
+      margin: 0 auto;
+    }
+
+    .hero {
+      margin: 24px auto 0;
+      padding: 28px;
+      color: var(--white);
+      background: linear-gradient(120deg, var(--navy), #1d4ed8);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px #10233f22;
+    }
+
+    .eyebrow {
+      color: #bfdbfe;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin: 7px 0 8px;
+      font-size: clamp(1.8rem, 4vw, 2.65rem);
+      line-height: 1.12;
+    }
+
+    .hero p { max-width: 850px; margin: 0; color: #dbeafe; }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .meta-item {
+      min-width: 0;
+      padding: 10px;
+      border: 1px solid #ffffff2b;
+      border-radius: 10px;
+      background: #ffffff16;
+    }
+
+    .meta-label {
+      display: block;
+      color: #bfdbfe;
+      font-size: .7rem;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .meta-value { overflow-wrap: anywhere; font-weight: 700; }
+
+    .status-banner {
+      margin: 16px 0;
+      padding: 15px 18px;
+      border: 1px solid var(--line);
+      border-left: 6px solid var(--blue);
+      border-radius: 12px;
+      background: var(--blue-soft);
+    }
+
+    .status-banner strong { display: block; font-size: 1.1rem; }
+    .status-success { border-left-color: var(--green); background: var(--green-soft); color: #14532d; }
+    .status-warning { border-left-color: var(--amber); background: var(--amber-soft); color: #78350f; }
+    .status-danger { border-left-color: var(--red); background: var(--red-soft); color: #7f1d1d; }
+    .status-info { border-left-color: var(--blue); background: var(--blue-soft); color: #1e3a8a; }
+    .status-neutral { border-left-color: var(--muted); background: #f8fafc; color: #334155; }
+
+    .nav {
+      position: sticky;
+      top: 8px;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--white);
+      box-shadow: 0 2px 8px #10233f12;
+    }
+
+    .nav a {
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      font-size: .82rem;
+      text-decoration: none;
+    }
+
+    .nav a:hover, .nav a:focus-visible { background: #dbeafe; }
+
+    main { padding-bottom: 36px; }
+    section { scroll-margin-top: 72px; margin: 0 0 24px; }
+
+    .section-top {
+      display: block;
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: .8rem;
+      text-align: right;
+      text-decoration: none;
+    }
+
+    .section-top:hover, .section-top:focus-visible { color: var(--blue); text-decoration: underline; }
+
+    h2 {
+      margin: 28px 0 10px;
+      padding-bottom: 7px;
+      border-bottom: 2px solid var(--line);
+      color: var(--navy);
+      font-size: 1.4rem;
+    }
+
+    h3 { margin: 20px 0 8px; color: var(--navy); font-size: 1.05rem; }
+
+    .panel {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--white);
+      box-shadow: 0 3px 12px #10233f0b;
+    }
+
+    .final-state {
+      border-top: 4px solid var(--navy);
+      background: var(--white);
+    }
+
+    .lead { font-size: 1.02rem; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      min-width: 0;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--white);
+    }
+
+    .card-label {
+      color: var(--muted);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .card-value { margin-top: 4px; color: var(--navy); font-size: 1.2rem; font-weight: 800; overflow-wrap: anywhere; }
+
+    .compare {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .compare article { padding: 18px; border: 1px solid var(--line); border-radius: 14px; }
+    .compare .start { background: #f8fafc; }
+    .compare .current { background: var(--green-soft); border-color: #86efac; }
+    .compare .blocked { background: var(--amber-soft); border-color: #fbbf24; }
+
+    .kv {
+      display: grid;
+      grid-template-columns: minmax(130px, 32%) 1fr;
+      gap: 7px 12px;
+      margin: 0;
+    }
+
+    .kv dt { color: var(--muted); font-weight: 800; }
+    .kv dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+
+    .callout { margin: 12px 0; padding: 14px 16px; border-left: 5px solid var(--blue); background: var(--blue-soft); }
+    .notice { border-left-color: var(--amber); background: var(--amber-soft); }
+    .good { border-left-color: var(--green); background: var(--green-soft); }
+    .warning { border-left-color: var(--amber); background: var(--amber-soft); }
+    .danger { border-left-color: var(--red); background: var(--red-soft); }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border: 1px solid currentColor;
+      border-radius: 999px;
+      font-size: .72rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .tag-pass { color: var(--green); background: var(--green-soft); }
+    .tag-fail { color: var(--red); background: var(--red-soft); }
+    .tag-pending { color: var(--amber); background: var(--amber-soft); }
+    .tag-na, .tag-neutral { color: #475569; background: #f1f5f9; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { color: var(--navy); background: #eef4fb; font-size: .78rem; letter-spacing: .03em; text-transform: uppercase; }
+    tbody tr:nth-child(even) { background: #fafbfd; }
+    tbody tr:last-child td { border-bottom: 0; }
+
+    .timeline { margin: 10px 0 0 10px; padding-left: 24px; border-left: 3px solid #bfdbfe; }
+    .event { position: relative; padding: 0 0 22px; }
+    .event:last-child { padding-bottom: 0; }
+    .event::before { content: ""; position: absolute; top: 5px; left: -34px; width: 13px; height: 13px; border: 3px solid var(--bg); border-radius: 50%; background: var(--blue); }
+    .event-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+    .event time { color: var(--blue); font-size: .78rem; font-weight: 800; text-transform: uppercase; }
+    .event h3 { margin: 2px 0 4px; }
+
+    .flow { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; padding: 12px 0; }
+    .flow-step { padding: 12px 14px; border: 2px solid #93c5fd; border-radius: 12px; background: var(--blue-soft); color: var(--navy); font-weight: 800; text-align: center; }
+    .flow-arrow { color: var(--blue); font-size: 1.4rem; font-weight: 800; }
+
+    pre.code, .code {
+      max-width: 100%;
+      margin: 12px 0;
+      padding: 15px;
+      overflow-x: auto;
+      border-radius: 10px;
+      background: #0b172a;
+      color: #dbeafe;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    code { padding: 2px 5px; border-radius: 4px; background: #edf2f7; color: #143d67; overflow-wrap: anywhere; }
+    ul, ol { margin-top: 8px; padding-left: 22px; }
+    li { margin: 4px 0; }
+    .muted { color: var(--muted); }
+    .small { font-size: .86rem; }
+
+    .footer {
+      padding: 22px 0 34px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    @media (max-width: 850px) {
+      .container { width: min(100% - 24px, 1160px); }
+      .meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 520px) {
+      body { font-size: 14px; }
+      .container { width: min(100% - 18px, 1160px); }
+      .hero { margin-top: 12px; padding: 20px 16px; }
+      .meta, .cards, .compare { grid-template-columns: 1fr; }
+      .nav { flex-wrap: nowrap; overflow-x: auto; }
+      .nav a { flex: 0 0 auto; }
+      .panel { padding: 16px; }
+      .kv { grid-template-columns: 1fr; gap: 1px; }
+      .kv dd { margin-bottom: 8px; }
+      .flow { flex-direction: column; }
+      .flow-arrow { transform: rotate(90deg); }
+    }
+
+    @media print {
+      body { background: #fff; color: #111827; font-size: 10pt; }
+      .container { width: 100%; max-width: none; }
+      .hero { margin-top: 0; padding: 0 0 10mm; color: #111827; background: #fff; border-bottom: 2px solid var(--navy); box-shadow: none; }
+      .hero p, .eyebrow, .meta-label { color: #334155; }
+      .nav { display: none; }
+      .section-top { display: none; }
+      .panel, .card, .compare article { box-shadow: none; break-inside: avoid; }
+      .status-banner { color: #111827; background: #fff; }
+      .table-wrap { overflow: visible; }
+      table { page-break-inside: auto; }
+      tr { page-break-inside: avoid; page-break-after: auto; }
+      .footer { padding-top: 8mm; }
+      a { color: #111827; text-decoration: underline; }
+    }
+.estado { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 14px; font-size: .85rem; overflow: auto; margin: 12px 0; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header class="hero" id="topo">
+    <div class="eyebrow">Relatório de custos</div>
+    <h1>{{TITLE}}</h1>
+    <p>Acionamento: {{ID}} · Task Jira: {{JIRA}}</p>
+    <div class="meta" aria-label="Metadados do acionamento">
+      <div class="meta-item"><span class="meta-label">Categoria</span><span class="meta-value">{{CATEGORIA}}</span></div>
+      <div class="meta-item"><span class="meta-label">Ambiente</span><span class="meta-value">{{AMBIENTE}}</span></div>
+      <div class="meta-item"><span class="meta-label">Responsável</span><span class="meta-value">{{RESPONSAVEL}}</span></div>
+      <div class="meta-item"><span class="meta-label">Custo (frontmatter)</span><span class="meta-value">{{CUSTO}}</span></div>
+    </div>
+  </header>
+
+  <div class="status-banner {{BANNER_CLASSE}}" role="status" aria-live="polite">
+    <strong>Custo: {{CUSTO}}</strong>
+    <span>{{CUSTO_RESUMO}}</span>
+  </div>
+
+  <nav class="nav" aria-label="Navegação do relatório">
+    <a href="#resumo">Resumo</a>
+    <a href="#recursos">Recursos</a>
+    <a href="#comparacao">Antes × depois</a>
+    <a href="#premissas">Premissas</a>
+    <a href="#riscos">Riscos</a>
+    <a href="#recomendacao">Recomendação</a>
+  </nav>
+
+  <main>
+    <!--
+      PREENCHIMENTO
+      - Obrigatório desde o bootstrap; só precisa de conteúdo quando custo (frontmatter do 01) for "sim", "a-definir" ou "reducao". Com "reducao" (diminui um custo recorrente, sem criar recurso), registre a economia: antes e depois, período e fonte da medição.
+      - Com custo "nao", mantenha "Sem impacto de custo identificado" e "Não aplicável" nos campos.
+      - Todo campo [[PREENCHER]] deve ser trocado antes de o custo ser "sim".
+      - Não registre credenciais, tokens, cookies nem URLs autenticadas. Valores estimados, não faturas.
+    -->
+    <section id="resumo">
+      <h2>1. Resumo de custo</h2>
+      <p>{{CUSTO_RESUMO}}</p>
+    </section>
+    <section id="recursos">
+      <h2>2. Recursos criados, ampliados ou contratados</h2>
+      <table>
+        <thead><tr><th>Recurso</th><th>Provedor</th><th>Região</th><th>Quantidade</th><th>Custo mensal estimado</th><th>Custo único</th><th>Observação</th></tr></thead>
+        <tbody><tr><td>[[PREENCHER]]</td><td>[[PREENCHER]]</td><td>[[PREENCHER]]</td><td>[[PREENCHER]]</td><td>[[PREENCHER]]</td><td>[[PREENCHER]]</td><td>[[PREENCHER]]</td></tr></tbody>
+      </table>
+    </section>
+    <section id="comparacao">
+      <h2>3. Antes × depois e economia</h2>
+      <p>Custo atual: [[PREENCHER]] · Custo proposto: [[PREENCHER]] · Economia ou acréscimo estimado: [[PREENCHER]] · Período de observação: [[PREENCHER]]</p>
+    </section>
+    <section id="premissas">
+      <h2>4. Premissas e fontes</h2>
+      <p>Calculadora de preços, tabela de preços ou Cost Explorer usados, data da consulta e hipóteses de uso: [[PREENCHER]]</p>
+    </section>
+    <section id="riscos">
+      <h2>5. Riscos financeiros</h2>
+      <p>Risco de custo acima do estimado, de não corrigir e de dependência do recurso: [[PREENCHER]]</p>
+    </section>
+    <section id="recomendacao">
+      <h2>6. Recomendação</h2>
+      <p>Alternativa recomendada e motivo. A aprovação, quando necessária, é registrada no <code>11-relatorio-gerencial.html</code>: [[PREENCHER]]</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>Relatório derivado da documentação do acionamento.</div>
+    <div>Não substitui os arquivos Markdown originais nem autoriza mudanças por si só.</div>
+    <div>Atualizado em: {{DATA}} · Pasta: acionamentos/{{ID}}</div>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,111 @@
+name: Relatório mensal
+
+# Gera o relatório do mês no último dia útil (segunda a sexta; feriados não são tratados) e o publica como Issue atribuída
+# a quem estiver em vars.RELATORIO_RESPONSAVEIS (sem a variável, o agendamento não roda). O GitHub envia a notificação por e-mail para
+# quem estiver atribuído, conforme as preferências de notificação dele. O HTML completo fica como artefato por 90 dias.
+# Para rodar na hora: Actions > Relatório mensal > Run workflow (opcionalmente informando o mês, AAAA-MM).
+on:
+  schedule:
+    # 21:00 UTC (18:00 em Brasília) nos dias 25 a 31; o passo "Definir mês" só segue se hoje for o último dia útil.
+    - cron: "0 21 25-31 * *"
+  workflow_dispatch:
+    inputs:
+      mes:
+        description: "Mês do relatório (AAAA-MM). Em branco = mês atual."
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: relatorio-mensal
+  cancel-in-progress: false
+
+jobs:
+  relatorio:
+    name: Gerar e publicar o relatório
+    if: github.event_name == 'workflow_dispatch' || vars.RELATORIO_RESPONSAVEIS != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Definir mês e decidir se roda hoje
+        id: ctx
+        shell: pwsh
+        env:
+          EVENTO: ${{ github.event_name }}
+          MES_INFORMADO: ${{ inputs.mes }}
+        run: |
+          $hoje = (Get-Date).ToUniversalTime().AddHours(-3).ToString('yyyy-MM-dd')
+          if ($env:EVENTO -eq 'workflow_dispatch') {
+              $mes = if ([string]::IsNullOrWhiteSpace($env:MES_INFORMADO)) { $hoje.Substring(0, 7) } else { $env:MES_INFORMADO.Trim() }
+              if ($mes -notmatch '^\d{4}-\d{2}$') { throw "Mês inválido: '$mes' (use AAAA-MM)." }
+              $rodar = 'true'
+          }
+          else {
+              $mes = $hoje.Substring(0, 7)
+              $rodar = (& ./scripts/ultimo-dia-util.ps1 -Data $hoje)
+          }
+          "mes=$mes" >> $env:GITHUB_OUTPUT
+          "rodar=$rodar" >> $env:GITHUB_OUTPUT
+          Write-Host "Hoje (Brasília): $hoje | mês do relatório: $mes | rodar: $rodar"
+
+      - name: Gerar o relatório
+        if: steps.ctx.outputs.rodar == 'true'
+        shell: pwsh
+        env:
+          MES: ${{ steps.ctx.outputs.mes }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: ./scripts/gerar-relatorios.ps1 -Mes $env:MES -Saida "$env:RUNNER_TEMP/relatorios" -RepoUrl $env:REPO_URL
+
+      - name: Guardar o HTML como artefato
+        if: steps.ctx.outputs.rodar == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: relatorio-mensal-${{ steps.ctx.outputs.mes }}
+          path: ${{ runner.temp }}/relatorios
+          retention-days: 90
+
+      - name: Publicar na Issue do mês
+        if: steps.ctx.outputs.rodar == 'true'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          MES: ${{ steps.ctx.outputs.mes }}
+          RESPONSAVEIS: ${{ vars.RELATORIO_RESPONSAVEIS || github.repository_owner }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $titulo = "Relatório mensal de acionamentos $($env:MES)"
+          $arquivo = Join-Path $env:RUNNER_TEMP "relatorios/relatorio-$($env:MES).md"
+          $corpo = [System.IO.File]::ReadAllText($arquivo)
+          # Limite do GitHub: 65.536 caracteres no corpo da Issue; corta por linhas e aponta para o artefato.
+          if ($corpo.Length -gt 60000) {
+              $acc = [System.Text.StringBuilder]::new()
+              foreach ($linha in $corpo -split "`n") { if ($acc.Length + $linha.Length -gt 59000) { break }; [void]$acc.AppendLine($linha) }
+              $corpo = $acc.ToString() + "`n_Relatório truncado: o HTML completo está no artefato do workflow._`n"
+          }
+          $corpo += "`n---`nGerado pelo workflow: $($env:RUN_URL)`n"
+          $tmp = Join-Path $env:RUNNER_TEMP 'issue-corpo.md'
+          [System.IO.File]::WriteAllText($tmp, $corpo)
+
+          gh label create relatorio-mensal --description 'Relatório mensal de acionamentos' --color 0E8A16 2>$null
+          $global:LASTEXITCODE = 0
+          $existente = (gh issue list --label relatorio-mensal --state all --limit 100 --json number,title | ConvertFrom-Json) | Where-Object { $_.title -eq $titulo } | Select-Object -First 1
+          if ($existente) {
+              gh issue edit $existente.number --body-file $tmp
+              Write-Host "Issue #$($existente.number) atualizada."
+          }
+          else {
+              $url = gh issue create --title $titulo --body-file $tmp --label relatorio-mensal --assignee $env:RESPONSAVEIS
+              Write-Host "Issue criada: $url"
+          }

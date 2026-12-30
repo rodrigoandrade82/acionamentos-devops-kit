@@ -1,0 +1,23 @@
+#!/bin/sh
+# Hook local de pre-push. Instalado por scripts/instalar-hooks.ps1 (core.hooksPath=.githooks).
+# Roda os mesmos detectores do CI. Pode ser contornado com --no-verify; o CI no PR é a segunda camada.
+root="$(git rev-parse --show-toplevel)" || exit 1
+cd "$root" || exit 1
+
+if ! command -v pwsh >/dev/null 2>&1; then
+  echo "pre-push: pwsh (PowerShell 7) não encontrado; instale-o ou rode o CI." >&2
+  exit 1
+fi
+
+echo "pre-push: higiene e segredos..."
+pwsh -NoProfile -File scripts/validate-repository-hygiene.ps1 -RootPath . -ValidateLinks || {
+  echo "pre-push: bloqueado pela higiene do repositório." >&2
+  exit 1
+}
+
+echo "pre-push: validador de acionamentos..."
+pwsh -NoProfile -File scripts/validate-acionamentos.ps1 -SummaryOnly || {
+  echo "pre-push: bloqueado pelo validador de acionamentos." >&2
+  exit 1
+}
+exit 0

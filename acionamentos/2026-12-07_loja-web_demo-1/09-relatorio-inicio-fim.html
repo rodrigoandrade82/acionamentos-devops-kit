@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Template canônico de relatório de início e fim de acionamento DevOps">
+  <title>Erro 502 na loja - DEMO-1</title>
+  <style>
+    :root {
+      --navy: #10233f;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --green: #15803d;
+      --green-soft: #f0fdf4;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --red: #b91c1c;
+      --red-soft: #fff7f7;
+      --ink: #172033;
+      --muted: #64748b;
+      --line: #dbe4ef;
+      --bg: #f4f7fb;
+      --white: #ffffff;
+      --focus: #0f766e;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    a { color: var(--blue); }
+    a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Consolas, "Courier New", monospace; }
+
+    .container {
+      width: min(100% - 32px, 1160px);
+      margin: 0 auto;
+    }
+
+    .hero {
+      margin: 24px auto 0;
+      padding: 28px;
+      color: var(--white);
+      background: linear-gradient(120deg, var(--navy), #1d4ed8);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px #10233f22;
+    }
+
+    .eyebrow {
+      color: #bfdbfe;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin: 7px 0 8px;
+      font-size: clamp(1.8rem, 4vw, 2.65rem);
+      line-height: 1.12;
+    }
+
+    .hero p { max-width: 850px; margin: 0; color: #dbeafe; }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .meta-item {
+      min-width: 0;
+      padding: 10px;
+      border: 1px solid #ffffff2b;
+      border-radius: 10px;
+      background: #ffffff16;
+    }
+
+    .meta-label {
+      display: block;
+      color: #bfdbfe;
+      font-size: .7rem;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .meta-value { overflow-wrap: anywhere; font-weight: 700; }
+
+    .status-banner {
+      margin: 16px 0;
+      padding: 15px 18px;
+      border: 1px solid var(--line);
+      border-left: 6px solid var(--blue);
+      border-radius: 12px;
+      background: var(--blue-soft);
+    }
+
+    .status-banner strong { display: block; font-size: 1.1rem; }
+    .status-success { border-left-color: var(--green); background: var(--green-soft); color: #14532d; }
+    .status-warning { border-left-color: var(--amber); background: var(--amber-soft); color: #78350f; }
+    .status-danger { border-left-color: var(--red); background: var(--red-soft); color: #7f1d1d; }
+    .status-info { border-left-color: var(--blue); background: var(--blue-soft); color: #1e3a8a; }
+    .status-neutral { border-left-color: var(--muted); background: #f8fafc; color: #334155; }
+
+    .nav {
+      position: sticky;
+      top: 8px;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--white);
+      box-shadow: 0 2px 8px #10233f12;
+    }
+
+    .nav a {
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      font-size: .82rem;
+      text-decoration: none;
+    }
+
+    .nav a:hover, .nav a:focus-visible { background: #dbeafe; }
+
+    main { padding-bottom: 36px; }
+    section { scroll-margin-top: 72px; margin: 0 0 24px; }
+
+    .section-top {
+      display: block;
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: .8rem;
+      text-align: right;
+      text-decoration: none;
+    }
+
+    .section-top:hover, .section-top:focus-visible { color: var(--blue); text-decoration: underline; }
+
+    h2 {
+      margin: 28px 0 10px;
+      padding-bottom: 7px;
+      border-bottom: 2px solid var(--line);
+      color: var(--navy);
+      font-size: 1.4rem;
+    }
+
+    h3 { margin: 20px 0 8px; color: var(--navy); font-size: 1.05rem; }
+
+    .panel {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--white);
+      box-shadow: 0 3px 12px #10233f0b;
+    }
+
+    .final-state {
+      border-top: 4px solid var(--navy);
+      background: var(--white);
+    }
+
+    .lead { font-size: 1.02rem; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      min-width: 0;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--white);
+    }
+
+    .card-label {
+      color: var(--muted);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .card-value { margin-top: 4px; color: var(--navy); font-size: 1.2rem; font-weight: 800; overflow-wrap: anywhere; }
+
+    .compare {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .compare article { padding: 18px; border: 1px solid var(--line); border-radius: 14px; }
+    .compare .start { background: #f8fafc; }
+    .compare .current { background: var(--green-soft); border-color: #86efac; }
+    .compare .blocked { background: var(--amber-soft); border-color: #fbbf24; }
+
+    .kv {
+      display: grid;
+      grid-template-columns: minmax(130px, 32%) 1fr;
+      gap: 7px 12px;
+      margin: 0;
+    }
+
+    .kv dt { color: var(--muted); font-weight: 800; }
+    .kv dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+
+    .callout { margin: 12px 0; padding: 14px 16px; border-left: 5px solid var(--blue); background: var(--blue-soft); }
+    .notice { border-left-color: var(--amber); background: var(--amber-soft); }
+    .good { border-left-color: var(--green); background: var(--green-soft); }
+    .warning { border-left-color: var(--amber); background: var(--amber-soft); }
+    .danger { border-left-color: var(--red); background: var(--red-soft); }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border: 1px solid currentColor;
+      border-radius: 999px;
+      font-size: .72rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .tag-pass { color: var(--green); background: var(--green-soft); }
+    .tag-fail { color: var(--red); background: var(--red-soft); }
+    .tag-pending { color: var(--amber); background: var(--amber-soft); }
+    .tag-na, .tag-neutral { color: #475569; background: #f1f5f9; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { color: var(--navy); background: #eef4fb; font-size: .78rem; letter-spacing: .03em; text-transform: uppercase; }
+    tbody tr:nth-child(even) { background: #fafbfd; }
+    tbody tr:last-child td { border-bottom: 0; }
+
+    .timeline { margin: 10px 0 0 10px; padding-left: 24px; border-left: 3px solid #bfdbfe; }
+    .event { position: relative; padding: 0 0 22px; }
+    .event:last-child { padding-bottom: 0; }
+    .event::before { content: ""; position: absolute; top: 5px; left: -34px; width: 13px; height: 13px; border: 3px solid var(--bg); border-radius: 50%; background: var(--blue); }
+    .event-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+    .event time { color: var(--blue); font-size: .78rem; font-weight: 800; text-transform: uppercase; }
+    .event h3 { margin: 2px 0 4px; }
+
+    .flow { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; padding: 12px 0; }
+    .flow-step { padding: 12px 14px; border: 2px solid #93c5fd; border-radius: 12px; background: var(--blue-soft); color: var(--navy); font-weight: 800; text-align: center; }
+    .flow-arrow { color: var(--blue); font-size: 1.4rem; font-weight: 800; }
+
+    pre.code, .code {
+      max-width: 100%;
+      margin: 12px 0;
+      padding: 15px;
+      overflow-x: auto;
+      border-radius: 10px;
+      background: #0b172a;
+      color: #dbeafe;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    code { padding: 2px 5px; border-radius: 4px; background: #edf2f7; color: #143d67; overflow-wrap: anywhere; }
+    ul, ol { margin-top: 8px; padding-left: 22px; }
+    li { margin: 4px 0; }
+    .muted { color: var(--muted); }
+    .small { font-size: .86rem; }
+
+    .footer {
+      padding: 22px 0 34px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    @media (max-width: 850px) {
+      .container { width: min(100% - 24px, 1160px); }
+      .meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 520px) {
+      body { font-size: 14px; }
+      .container { width: min(100% - 18px, 1160px); }
+      .hero { margin-top: 12px; padding: 20px 16px; }
+      .meta, .cards, .compare { grid-template-columns: 1fr; }
+      .nav { flex-wrap: nowrap; overflow-x: auto; }
+      .nav a { flex: 0 0 auto; }
+      .panel { padding: 16px; }
+      .kv { grid-template-columns: 1fr; gap: 1px; }
+      .kv dd { margin-bottom: 8px; }
+      .flow { flex-direction: column; }
+      .flow-arrow { transform: rotate(90deg); }
+    }
+
+    @media print {
+      body { background: #fff; color: #111827; font-size: 10pt; }
+      .container { width: 100%; max-width: none; }
+      .hero { margin-top: 0; padding: 0 0 10mm; color: #111827; background: #fff; border-bottom: 2px solid var(--navy); box-shadow: none; }
+      .hero p, .eyebrow, .meta-label { color: #334155; }
+      .nav { display: none; }
+      .section-top { display: none; }
+      .panel, .card, .compare article { box-shadow: none; break-inside: avoid; }
+      .status-banner { color: #111827; background: #fff; }
+      .table-wrap { overflow: visible; }
+      table { page-break-inside: auto; }
+      tr { page-break-inside: avoid; page-break-after: auto; }
+      .footer { padding-top: 8mm; }
+      a { color: #111827; text-decoration: underline; }
+    }
+.estado { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 14px; font-size: .85rem; overflow: auto; margin: 12px 0; }
+  </style>
+</head>
+<body>
+  <!--
+    TEMPLATE USAGE
+    - OBRIGATORIO em todo acionamento, com ou sem atuacao (inclusive investigacao sem mudanca): registre o que foi recebido
+      (Jira ou problema), o que foi analisado e o que foi feito, pelo DevOps/Infra ou pelo time de DEV.
+    - Replace every não identificado with sanitized, confirmed information.
+    - Never leave não identificado text visible in a final report.
+    - Remove unused table rows, unused cards and unused timeline events.
+    - Remove an entire section when it has no reliable content.
+    - Never invent information to fill this template.
+    - FINALIZADO: use "Estado final", completed validation and conclusion.
+    - EM ANDAMENTO: use "Estado atual", current evidence, pending items and next steps.
+    - BLOQUEADO: use "Estado bloqueado" and explain the decision or dependency blocking progress.
+    - PARCIAL: describe what was validated and what remains unvalidated.
+    - AGUARDANDO VALIDAÇÃO: keep the conclusion pending and identify the validating owner.
+    - Never present a hypothesis or pending validation as a confirmed conclusion.
+    - Use "Início × estado atual" only when the comparison adds real understanding.
+      For implementation, audit or creation actions without a useful comparison,
+      remove the complete section and its navigation link.
+    - Materialize optional components only when real content exists; do not
+      uncomment the complete optional block by default.
+
+    SECURITY
+    Never insert access keys, passwords, PATs, tokens, private keys,
+    credential-bearing connection strings, authenticated URLs or real Secrets Manager values.
+    Use [REDACTED] when necessary. Prefer summarized evidence and keep complete logs
+    in the original Markdown files.
+  -->
+  <div class="container">
+    <header class="hero" id="topo">
+      <div class="eyebrow">incidente · Relatório de acionamento</div>
+      <h1>Erro 502 na loja - DEMO-1</h1>
+      <p>loja-web / Load balancer e API Node.js · prd · 2026-12-07 a 2026-12-09</p>
+      <p>Acionamento: 2026-12-07_loja-web_demo-1</p>
+      <div class="meta" aria-label="Metadados do acionamento">
+        <div class="meta-item"><span class="meta-label">Serviço / projeto</span><span class="meta-value">loja-web</span></div>
+        <div class="meta-item"><span class="meta-label">Ambiente</span><span class="meta-value">prd</span></div>
+        <div class="meta-item"><span class="meta-label">Período</span><span class="meta-value">2026-12-07 a 2026-12-09</span></div>
+        <div class="meta-item"><span class="meta-label">Responsável</span><span class="meta-value">Pessoa Exemplo B</span></div>
+      </div>
+    </header>
+
+    <!-- Set one semantic class: status-success, status-warning, status-danger, status-info or status-neutral. -->
+    <div class="status-banner status-info" role="status" aria-live="polite">
+      <strong>Status: Resolvido</strong>
+      <span>Sem erro 502 nas 24 horas após o ajuste.</span>
+    </div>
+
+    <pre class="estado" aria-label="Estado do acionamento">
+STATUS_INTERNO: DONE
+FINAL_STATUS: RESOLVED
+ENCERRAMENTO_APROVADO: SIM
+HUMAN_ACTION_REQUIRED: NONE
+</pre>
+
+    <nav class="nav" aria-label="Navegação do relatório">
+      <a href="#resumo">Resumo</a>
+      <a href="#inicio-atual">Início × atual</a>
+      <a href="#problema">Problema</a>
+      <a href="#contexto">Contexto</a>
+      <a href="#evidencias">Evidências</a>
+      <a href="#timeline">Linha do tempo</a>
+      <a href="#causa">Causa</a>
+      <a href="#correcao">Correção</a>
+      <a href="#validacao">Validação</a>
+      <a href="#resultado">Resultado</a>
+      <a href="#pendencias">Pendências</a>
+      <a href="#retrospectiva">Retrospectiva</a>
+      <a href="#conclusao">Conclusão</a>
+    </nav>
+
+    <main>
+      <section id="resumo">
+        <h2>1. Resumo executivo</h2>
+        <div class="panel lead">A loja devolvia erros 502 esporádicos. A API fechava conexões ociosas antes do load balancer. O keep-alive foi ajustado e os erros pararam.</div>
+        <a class="section-top" href="#topo">↑ Voltar ao topo</a>
+      </section>
+
+      <!-- OPTIONAL SECTION: remove this entire section and its nav link when
+           "Início × estado atual" does not add reliable understanding. -->
+      <section id="inicio-atual">
+        <h2>2. Início × Estado final</h2>
+        <div class="compare">
+          <article class="start">
+            <h3>Início</h3>
+            <dl class="kv">
+              <dt>Problema</dt><dd>Cerca de 0,4% das requisições da loja respondiam com erro 502.</dd>
+              <dt>Estado</dt><dd>Erros intermitentes, sem alerta de CPU ou memória.</dd>
+              <dt>Impacto</dt><dd>Alguns clientes precisavam repetir a compra.</dd>
+              <dt>Escopo conhecido</dt><dd>Somente a rota da API da loja.</dd>
+            </dl>
+          </article>
+          <!-- Use class current for normal progress/final state or blocked for a blocked state. -->
+          <article class="current">
+            <h3>Estado final</h3>
+            <dl class="kv">
+              <dt>Status</dt><dd>Resolvido</dd>
+              <dt>Estado</dt><dd>Taxa de 502 em zero por 24 horas.</dd>
+              <dt>Impacto atual</dt><dd>Nenhum.</dd>
+              <dt>Próxima decisão</dt><dd>Nenhuma.</dd>
+            </dl>
+          </article>
+        </div>
+        <a class="section-top" href="#topo">↑ Voltar ao topo</a>
+      </section>
+
+      <section id="problema">
+        <h2>3. Problema inicial</h2>
+        <div class="panel">
+          <p>Cerca de 0,4% das requisições da loja respondiam com erro 502.</p>
+          <div class="callout notice"><strong>Impacto:</strong> Falhas pontuais no fechamento da compra.</div>
+        </div>
+        <a class="section-top" href="#topo">↑ Voltar ao topo</a>
+      </section>
+
+      <section id="contexto">
+        <h2>4. Contexto e escopo</h2>
+        <div class="panel">
+          <dl class="kv">
+            <dt>Serviço / projeto</dt><dd>loja-web</dd>
+            <dt>Sistema</dt><dd>Load balancer e API Node.js</dd>
+            <dt>Ambiente</dt><dd>prd</dd>
+            <dt>Categoria</dt><dd>incidente</dd>
+            <dt>Escopo incluído</dt><dd>Load balancer e API da loja.</dd>
+            <dt>Fora de escopo</dt><dd>Banco de dados e meios de pagamento.</dd>
+          </dl>
+        </div>
+        <a class="section-top" href="#topo">↑ Voltar ao topo</a>
+      </section>
+
+      <section id="evidencias">
+        <h2>5. Evidências</h2>
+        <div class="panel">
+          <p>Os 502 não tinham requisição correspondente no log da API.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Fonte</th><th>Observação</th><th>Estado</th></tr></thead>
+              <tbody>
+                <tr><td>Métrica do load balancer</td><td>0,4% de respostas 502</td><td><span class="tag tag-neutral">CONFIRMADO</span></td></tr>
+                <tr><td>Configuração da API</td><td>Keep-alive de 5 s contra 60 s no load balancer</td><td><span class="tag tag-neutral">CONFIRMADO</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <!-- Preferir resumo da evidência e manter logs completos nos arquivos originais. -->
+          <pre class="code">keepAliveTimeout = 5000 ms | idle timeout = 60 s</pre>
+        </div>
+        <a class="section-top" href="#topo">↑ Voltar ao topo</a>
+      </section>
+
+      <section id="timeline">
+        <h2>6. Linha do tempo</h2>
+        <div class="panel">
+          <div class="timeline">
+            <article class="event">
+              <div class="event-meta"><time datetime="2026-12-07T10:00">07/12 10:00</time><span class="tag tag-neutral">ABERTO</span></div>
+              <h3>Caso aberto</h3>
+              <div>Relato de falhas ao finalizar a compra.</div>
+            </article>
+            <article class="event">
+              <div class="event-meta"><time datetime="2026-12-08T14:00">08/12 14:00</time><span class="tag tag-neutral">CORRIGIDO</span></div>
+              <h3>Ajuste publicado</h3>
+              <div>Keep-alive da API passou para 65 s.</div>
+            </article>
+            <!-- Duplicate the event block as needed. It must work with 3 or 30 events. -->
+          </div>
+        </div>
+        <a class="section-top" href="#topo">↑ Voltar ao topo</a>
+      </section>
+
+      <section id="causa">
+        <h2>7. Causa raiz ou hipótese</h2>
+        <!-- Use one class: good for CONFIRMED, warning for HYPOTHESIS, notice for UNKNOWN. -->
+        <div class="panel callout warning">
+          <strong>Status da causa: CONFIRMED</strong>
+          <p>O keep-alive da API (5 s) era menor que o tempo ocioso do load balancer (60 s).</p>
+        </div>
+        <a class="section-top" href="#topo">↑ Voltar ao topo</a>
+      </section>
+
+      <section id="correcao">
+        <h2>8. Correção, mitigação ou plano</h2>
+        <div class="panel">
+          <p>Aumentar o keep-alive da API para 65 s.</p>
+          <h3>Ações realizadas ou planejadas</h3>
+          <ol>
+            <li>Comparar os tempos dos dois lados.</li>
+            <li>Ajustar e testar em homologação.</li>
+            <li>Publicar em produção e acompanhar por 24 horas.</li>
+          </ol>
+        </div>
+        <a class="section-top" href="#topo">↑ Voltar ao topo</a>
+      </section>
+
+      <section id="validacao">
+        <h2>9. Validação</h2>
+        <div class="panel">
+          <p>A taxa de 502 foi medida antes e depois do ajuste.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Validação</th><th>Resultado</th><th>Evidência</th></tr></thead>
+              <tbody>
+                <tr><td>Teste de carga em homologação</td><td><span class="tag tag-neutral">PASS</span></td><td>10 mil requisições, nenhum 502</td></tr>
+                <tr><td>Taxa de 502 em produção</td><td><span class="tag tag-neutral">PASS</span></td><td>0% em 24 horas</td></tr>
+                <tr><td>Latência em produção</td><td><span class="tag tag-neutral">PASS</span></td><td>Sem mudança relevante</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <!-- Allowed result values: PASS, FAIL, PENDING, NOT_APPLICABLE. Keep the text visible. -->
+        </div>
+        <a class="section-top" href="#topo">↑ Voltar ao topo</a>
+      </section>
+
+      <section id="resultado">
+        <h2>10. Resultado atual/final</h2>
+        <div class="panel good">Erro eliminado, sem custo adicional.</div>
+        <a class="section-top" href="#topo">↑ Voltar ao topo</a>
+      </section>
+
+      <section id="pendencias">
+        <h2>11. Riscos, pendências e follow-ups</h2>
+        <div class="cards">
+          <article class="card"><div class="card-label">Riscos</div><div class="card-value">Nova API publicada com o valor padrão de keep-alive.</div></article>
+          <article class="card"><div class="card-label">Pendências</div><div class="card-value">Nenhuma.</div></article>
+          <article class="card"><div class="card-label">Pendências futuras</div><div class="card-value">Incluir o keep-alive no modelo de novos serviços (DEMO-3).</div></article>
+        </div>
+        <div class="panel" style="margin-top: 12px;">
+          <h3>Fora de escopo</h3>
+          <p>Revisão geral de timeouts.</p>
+        </div>
+        <a class="section-top" href="#topo">↑ Voltar ao topo</a>
+      </section>
+
+      <section id="retrospectiva">
+        <h2>12. Retrospectiva e aprendizados</h2>
+        <div class="panel">Comparar os tempos de conexão dos dois lados antes de procurar falta de recurso.</div>
+        <a class="section-top" href="#topo">↑ Voltar ao topo</a>
+      </section>
+
+      <section id="conclusao">
+        <h2>13. Conclusão</h2>
+        <div class="panel final-state">
+          <p>Causa confirmada, correção validada e aprendizado registrado na base de conhecimento.</p>
+          <dl class="kv">
+            <dt>Status técnico</dt><dd>Resolvido</dd>
+            <dt>Última atualização</dt><dd>2026-12-09</dd>
+            <dt>Próximo passo</dt><dd>Nenhum.</dd>
+          </dl>
+        </div>
+      </section>
+    </main>
+
+    <!-- COMPONENTES OPCIONAIS: materialize somente quando houver conteúdo real; não
+         descomente o bloco completo por padrão nem transforme o relatório em dashboard.
+    <section class="panel" id="optional-components">
+      <h2>Componentes opcionais</h2>
+      <div class="cards">
+        <article class="card"><div class="card-label">Indicador</div><div class="card-value">não identificado</div></article>
+        <article class="card"><div class="card-label">Achado de segurança</div><div class="card-value">não identificado</div></article>
+        <article class="card"><div class="card-label">Comunicação</div><div class="card-value">não identificado</div></article>
+      </div>
+      <div class="flow"><div class="flow-step">não identificado</div><span class="flow-arrow">→</span><div class="flow-step">não identificado</div></div>
+      <div class="callout danger"><strong>Segurança:</strong> não identificado</div>
+      <div class="callout notice"><strong>Comunicação:</strong> não identificado</div>
+      <div class="compare"><article class="start"><h3>Antes</h3>não identificado</article><article class="current"><h3>Depois</h3>não identificado</article></div>
+    </section>
+    -->
+
+    <footer class="footer">
+      <div>Relatório derivado da documentação do acionamento.</div>
+      <div>Não substitui os arquivos Markdown originais.</div>
+      <div>Não autoriza mudanças operacionais por si só.</div>
+      <div>Atualizado em: 2026-12-09 · Caminho do acionamento: acionamentos/2026-12-07_loja-web_demo-1</div>
+    </footer>
+  </div>
+</body>
+</html>

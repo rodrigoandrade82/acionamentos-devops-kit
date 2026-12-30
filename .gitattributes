@@ -1,0 +1,25 @@
+# Padrão de quebra de linha do repositório
+* text=auto
+
+*.md text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+
+# PowerShell: CRLF no checkout do Windows; o repositório guarda LF
+*.ps1 text eol=crlf
+
+# Hooks são shell script e precisam de LF
+.githooks/* text eol=lf
+
+# Binários permitidos nas evidências
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
