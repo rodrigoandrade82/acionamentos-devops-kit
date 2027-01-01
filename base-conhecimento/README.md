@@ -30,7 +30,8 @@ As pastas são criadas quando a primeira nota chega.
 1. **Uma nota por problema.** Aconteceu de novo? Atualize a nota e acrescente o caso em "Casos relacionados".
 2. **Nome pelo problema,** não pela data ou pelo chamado: `erro-502-keep-alive`, não `ajuste-de-terca`.
 3. **Escreva o erro como ele aparece** na tela ou no log: é por ele que a busca encontra a nota.
-4. **Mesma estrutura:** sintoma, causa, diagnóstico, solução, validação e origem.
+4. **Mesma estrutura:** sintoma, causa, diagnóstico, solução, validação e origem. Copie o
+   [modelo de nota](../templates/nota-base.md).
 5. **Marque o que venceu:** `status: historical` ou `needs_review`, em vez de deixar como atual.
 6. **Só o que serve de novo.** Detalhe de um dia específico fica no acionamento.
 7. **Acrescente a nota no índice abaixo.**
@@ -40,6 +41,11 @@ As pastas são criadas quando a primeira nota chega.
 | Problema | Serviços | Nota |
 |---|---|---|
 | Erro 502 intermitente | load balancer, Node.js | [keep-alive](09-Troubleshooting/01-erro-502-keep-alive.md) |
+
+## Usar com o Obsidian
+
+As notas são arquivos Markdown. No Obsidian, escolha **Abrir pasta como cofre** e selecione `base-conhecimento/`.
+O uso é opcional: a base funciona no editor que a equipe já usa.
 
 ## Como buscar
 

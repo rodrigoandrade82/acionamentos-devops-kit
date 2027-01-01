@@ -17,6 +17,7 @@ caso e edite a cópia em `acionamentos/`.
 | `10-relatorio-custos.html` | Custos ou economia |
 | `11-relatorio-gerencial.html` | Resumo e aprovação para a gestão |
 | `relatorio-auditoria.html` | Auditorias; preenchido à mão ([como usar](../docs/uso-auditoria.md)) |
+| `nota-base.md` | Nota da [base de conhecimento](../base-conhecimento/README.md); copiada à mão |
 
 ## Marcadores
 
