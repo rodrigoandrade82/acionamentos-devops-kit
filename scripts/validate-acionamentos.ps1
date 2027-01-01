@@ -189,6 +189,16 @@ foreach ($caso in $casos) {
             $r08 = Join-Path $caso.FullName '08-retomada.md'
             if (-not (Test-Path -LiteralPath $r08) -or ((Read-TextoUtf8 $r08) -notmatch 'Motivo da retenção estendida[^:\n]*:\s*(?!não aplicável|nao aplicavel|não identificado)\S+')) { Add-Erro $nome 'retencao: estendida exige o motivo no 08-retomada.md' }
         }
+        # Casos parecidos: a busca na base e nos casos antigos vem antes da correção (AGENTS.md). Só aviso, em caso
+        # encerrado ou aberto há 2 dias ou mais.
+        $abertura = [datetime]::MinValue
+        $antigo = $c.Contains('data_abertura') -and [datetime]::TryParseExact([string]$c['data_abertura'], 'yyyy-MM-dd', [System.Globalization.CultureInfo]::InvariantCulture, 'None', [ref]$abertura) -and ((Get-Date).Date - $abertura).Days -ge 2
+        if ($situacao -eq 'encerrado' -or ($situacao -eq 'aberto' -and $antigo)) {
+            $secao = if (Test-Path -LiteralPath $analise) { [regex]::Match((Read-TextoUtf8 $analise), '(?ms)^## Casos parecidos[ \t]*\r?\n(?<corpo>.*?)(?=^## |\z)') }
+            if (-not $secao -or -not $secao.Success -or [string]::IsNullOrWhiteSpace($secao.Groups['corpo'].Value) -or $secao.Groups['corpo'].Value -match '(?i)não identificado') {
+                Add-Aviso $nome "04-analise.md sem a seção 'Casos parecidos' preenchida; registre o que foi buscado e encontrado na base-conhecimento e nos casos antigos"
+            }
+        }
         # HUMAN_ACTION_REQUIRED: NONE com decisão em aberto engana quem lê só o topo do 08. Só aviso, só em caso aberto.
         $p08Har = Join-Path $caso.FullName '08-retomada.md'
         if ($situacao -eq 'aberto' -and (Test-Path -LiteralPath $p08Har)) {

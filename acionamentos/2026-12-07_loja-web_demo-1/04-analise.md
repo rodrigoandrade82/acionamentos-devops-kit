@@ -17,3 +17,9 @@ reutilizava uma conexão recém-fechada, o cliente recebia 502.
 | Data | Quem revisou | O que mudou |
 |---|---|---|
 | 2026-12-08 | Pessoa Exemplo B | Confirmou a causa em homologação |
+
+## Casos parecidos
+
+- Termos buscados: `502`, `load balancer`, `keep-alive`
+- O que foi encontrado: nada parecido na data da análise; o aprendizado virou [nota da base](../../base-conhecimento/09-Troubleshooting/01-erro-502-keep-alive.md)
+- A solução anterior ainda vale? O que mudou: não se aplica

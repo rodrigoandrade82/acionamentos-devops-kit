@@ -19,7 +19,8 @@ As regras normativas estão no `AGENTS.md`. Esta skill só descreve o **fluxo**;
 2. **Jira → 01 e 02**: leia a issue com o conector do Jira, resuma e **sanitize** antes de gravar.
    Veja o que existe em `anexos/evidencias/` antes de analisar.
 3. **Evidenciar (03)**: comandos, saídas e links sanitizados; o bruto fica em `anexos/trabalho/`.
-4. **Analisar (04)**: hipóteses, achados, causa raiz, comparação com a `base-conhecimento/`.
+4. **Analisar (04)**: **antes de sugerir correção**, busque na `base-conhecimento/` e nos casos antigos e preencha
+   **Casos parecidos** (`AGENTS.md`, "Consulta antes de corrigir"). Depois: hipóteses, achados e causa raiz.
 5. **Corrigir (05)**: proposta, riscos, rollback e a seção **Impacto de custo**. Se houver custo,
    preencha o 10 e o 11 e **pare**: a aprovação humana vem antes de qualquer criação de recurso.
    Se o acionamento só **diminui** um custo recorrente (sem criar nem ampliar recurso), use `custo: reducao`

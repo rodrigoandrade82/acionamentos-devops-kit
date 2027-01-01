@@ -114,7 +114,7 @@ Abra a ferramenta na pasta do repositório: o `CLAUDE.md` e o `AGENTS.md` trazem
 
 - "Leia o `08-retomada.md` do OPS-101 e diga onde o caso parou e o que falta confirmar."
 - "Com base no `03`, liste hipóteses para a causa e a evidência que confirmaria ou descartaria cada uma."
-- "Procure na `base-conhecimento/` casos parecidos com este."
+- "Antes de sugerir a correção, procure casos parecidos na base e nos acionamentos e preencha o `04`."
 - "Revise o `05`: o rollback cobre todas as mudanças propostas?"
 - "Prepare o encerramento do OPS-101 e aponte o que falta. Não encerre."
 
