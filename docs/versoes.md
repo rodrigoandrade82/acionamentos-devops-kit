@@ -14,8 +14,12 @@ acrescenta o direito de uso na empresa, integrações e acompanhamento.
 | Gestor de tasks | Jira | Jira ou Azure DevOps |
 | Implantação e treinamento | Pelo [manual](manual.md) | Com acompanhamento |
 | Suporte | Issues, sem prazo garantido | Conforme o contrato |
+| Preencher o caso com o título e a descrição da task | Não | Sim, com revisão antes de gravar |
+| Comentar o caso na task | Não | Sim, com confirmação |
+| Casos parecidos | Pesquisa manual | Lista ao abrir o caso, por palavras |
+| Mascaramento de CPF e telefone brasileiro | Não | Sim, em formatos reconhecidos |
 | Aviso de ocorrência repetida (PagerDuty ou Jira Service Management) | Não | Opcional, sob encomenda |
-| Integração com Jira, Slack ou Teams | Não | Sob encomenda |
+| Integração com Slack ou Teams | Não | Sob encomenda |
 | Painel de indicadores | Não | Sob encomenda |
 
 **Sob encomenda** quer dizer que o recurso ainda não está pronto: escopo, prazo e valor são definidos na proposta.
