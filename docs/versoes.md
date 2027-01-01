@@ -11,6 +11,7 @@ acrescenta o direito de uso na empresa, integrações e acompanhamento.
 | Modelo de 11 arquivos, scripts e validações | Sim | Sim |
 | Relatórios, base de conhecimento e regras para IA | Sim | Sim |
 | Identidade visual, papéis e limites de custo | Você adapta | Adaptados à sua empresa |
+| Gestor de tasks | Jira | Jira ou Azure DevOps |
 | Implantação e treinamento | Pelo [manual](manual.md) | Com acompanhamento |
 | Suporte | Issues, sem prazo garantido | Conforme o contrato |
 | Aviso de ocorrência repetida (PagerDuty ou Jira Service Management) | Não | Opcional, sob encomenda |
