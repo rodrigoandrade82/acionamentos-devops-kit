@@ -2,6 +2,8 @@
 
 ## [Não publicado]
 
+- Consulta obrigatória à base de conhecimento e aos casos antigos antes de propor correção, registrada em
+  "Casos parecidos" no `04-analise.md`, com aviso do validador e guia de organização da base.
 - README próprio em `scripts/` e `templates/`.
 - `fechamento-semanal` não consulta mais o Orca por padrão; use `-ComOrca` para incluir as sessões. `-SemOrca` continua aceito.
 - Relatórios mostram o custo com acento ("redução", "não", "a definir"). O valor no frontmatter não mudou.

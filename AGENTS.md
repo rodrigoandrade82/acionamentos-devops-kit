@@ -101,6 +101,19 @@ Acompanhamento por 30 dias ou mais usa o bloco **Monitoramento** do `08-retomada
 `monitoramento: sim`. O alerta leva só um ponteiro (chave Jira e nome da checagem), nunca dados
 do ambiente. Um acionamento com monitoramento ativo não é encerrado sem decisão humana.
 
+### Consulta antes de corrigir
+
+Antes de propor qualquer correção, a IA ou a pessoa procura se o problema já foi tratado:
+
+1. Busque na `base-conhecimento/` e nos casos em `acionamentos/` pela mensagem de erro, pelo serviço e pela tecnologia
+   (por exemplo, `git grep -il "502" -- base-conhecimento acionamentos`). Leia só o que a busca apontar.
+2. Registre em **Casos parecidos**, no `04-analise.md`, os termos buscados e o que foi encontrado, mesmo que seja "nada parecido".
+3. Se houver solução anterior, ela é uma **hipótese**: confirme que a causa é a mesma e que a solução ainda vale antes de
+   propô-la no `05`, com o link de origem. Dê preferência a notas `current` e revisadas.
+4. Se a solução antiga mudou ou não funcionou, proponha atualizar a nota existente, em vez de criar outra.
+
+O validador avisa quando a seção fica em branco em caso encerrado ou aberto há dois dias ou mais.
+
 ## Ciclo de vida e encerramento
 
 O ciclo é controlado por pessoas. `situacao` vale `aberto`, `encerrado` ou `descartado`.

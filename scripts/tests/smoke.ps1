@@ -144,6 +144,18 @@ try {
     Preencher09 $p099
     $r = Rodar 'validate-acionamentos.ps1' @('-CasePath', $dir9)
     Confirmar ($r.Saida -notmatch '09-relatorio-inicio-fim\.html em branco') '09 preenchido não gera aviso nem erro'
+    Confirmar ($r.Saida -match 'WARNING:.*Casos parecidos') 'caso sem a busca de casos parecidos gera aviso'
+    $p049 = Join-Path $dir9 '04-analise.md'
+    $o049 = Read-TextoUtf8 $p049
+    Write-TextoUtf8 $p049 ([regex]::Replace($o049, '(?ms)(^## Casos parecidos.*?)(?=^## )', { param($m) $m.Value -replace 'não identificado', 'nada parecido' }))
+    $r = Rodar 'validate-acionamentos.ps1' @('-CasePath', $dir9)
+    Confirmar ($r.Saida -notmatch 'Casos parecidos') 'busca registrada não gera aviso'
+    Write-TextoUtf8 $p049 $o049
+    Set-CampoFrontmatter $p019 'situacao' 'aberto'
+    Set-CampoFrontmatter $p019 'data_abertura' $hoje
+    $r = Rodar 'validate-acionamentos.ps1' @('-CasePath', $dir9)
+    Confirmar ($r.Saida -notmatch 'Casos parecidos') 'caso aberto hoje ainda não avisa sobre casos parecidos'
+    Set-CampoFrontmatter $p019 'situacao' 'encerrado'
     Write-TextoUtf8 $p099 ((Read-TextoUtf8 $p099) + "`n<!-- " + ('não identificado ' * 20) + " -->`n")
     $r = Rodar 'validate-acionamentos.ps1' @('-CasePath', $dir9)
     Confirmar ($r.Saida -notmatch '09-relatorio-inicio-fim\.html em branco') 'não identificado dentro de comentário HTML não conta'

@@ -33,11 +33,13 @@ Não identificado.
 
 Não identificado.
 
-## Comparação com padrões
+## Casos parecidos
 
-Casos parecidos na `base-conhecimento/` e diferenças relevantes.
+Preencha **antes** de propor a correção: procure na `base-conhecimento/` e em `acionamentos/` (regra no `AGENTS.md`).
 
-Não identificado.
+- Termos buscados: não identificado
+- O que foi encontrado (link, ou "nada parecido"): não identificado
+- A solução anterior ainda vale? O que mudou: não identificado
 
 ## Pontos que precisam de validação humana
 
