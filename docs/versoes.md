@@ -13,7 +13,7 @@ acrescenta o direito de uso na empresa, integrações e acompanhamento.
 | Identidade visual, papéis e limites de custo | Você adapta | Adaptados à sua empresa |
 | Implantação e treinamento | Pelo [manual](manual.md) | Com acompanhamento |
 | Suporte | Issues, sem prazo garantido | Conforme o contrato |
-| Aviso de ocorrência repetida no PagerDuty | Não | Sob encomenda |
+| Aviso de ocorrência repetida (PagerDuty ou Jira Service Management) | Não | Opcional, sob encomenda |
 | Integração com Jira, Slack ou Teams | Não | Sob encomenda |
 | Painel de indicadores | Não | Sob encomenda |
 
@@ -24,7 +24,7 @@ acrescenta o direito de uso na empresa, integrações e acompanhamento.
 Quando um problema volta, o risco é aplicar a correção antiga sem conferir se a causa é a mesma. Este recurso leva o
 histórico até o analista antes da correção.
 
-1. O PagerDuty abre um incidente.
+1. A ferramenta de alerta abre um incidente.
 2. A integração compara serviço, ambiente e tipo de erro com os casos e as notas da base de conhecimento.
 3. Se encontrar um caso parecido, acrescenta uma nota ao incidente com o link do caso e da solução anterior.
 4. O analista revalida: a causa é a mesma? A solução ainda vale? O que mudou no ambiente?
@@ -36,7 +36,18 @@ Limites previstos:
 - a integração sugere e nunca corrige o ambiente nem altera a base sozinha;
 - a nota leva só o identificador e os links, sem logs nem dados do ambiente;
 - a repetição não gera um novo chamado: a informação entra no incidente já aberto;
-- a empresa precisa ter a própria conta no PagerDuty.
+- a empresa precisa ter a própria conta na ferramenta escolhida.
+
+### Ferramenta de alerta
+
+O uso de uma ferramenta de alerta é opcional. A assinatura é da empresa, na conta dela, e a integração é orçada à parte.
+
+- **PagerDuty:** tem plano gratuito para até 5 usuários, com limites de recursos; acima disso, é necessário um plano pago.
+- **Jira Service Management:** tem plano gratuito para até 3 atendentes, e a integração pode exigir um plano superior.
+
+Preços e limites são definidos pelos fornecedores e podem mudar. Confira em
+[preços do PagerDuty](https://www.pagerduty.com/pricing/) e
+[preços da Atlassian](https://www.atlassian.com/collections/service/pricing).
 
 Na versão de estudo, o mesmo cuidado é manual: pesquise em `base-conhecimento/` e `acionamentos/` antes de corrigir e
 informe a task anterior em `-JiraRelacionados` ao criar o caso.
