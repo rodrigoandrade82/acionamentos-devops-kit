@@ -6,6 +6,8 @@ O kit padroniza o registro, a investigação e o encerramento de cada acionament
 decisões, custos e aprovações ficam documentados e auditáveis, com validação automática e diretrizes para o uso
 responsável de IA.
 
+> Este kit é focado no **Jira**. A [versão comercial](docs/versoes.md) pode ser usada com **Jira ou Azure DevOps**.
+
 **[Manual de uso](docs/manual.md)** · [Início rápido](#início-rápido) · [Exemplos](#exemplos) · [Licença e contato](#licença-e-contato)
 
 > Os casos deste repositório (`DEMO-*`) são **fictícios**. Ele é um modelo: para registrar casos reais, use uma
