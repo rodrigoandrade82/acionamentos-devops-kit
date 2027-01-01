@@ -281,15 +281,27 @@ function Get-DecisoesSemSinal([string]$Texto08) {
     return $abertas.Count
 }
 
+# Texto do custo para leitura nos relatórios. O frontmatter continua com o valor sem acento.
+function Get-CustoTexto([string]$Custo) {
+    switch ($Custo) {
+        'nao' { return 'não' }
+        'a-definir' { return 'a definir' }
+        'reducao' { return 'redução' }
+        'nao-avaliado' { return 'não avaliado' }
+        default { return $Custo }
+    }
+}
+
 function New-TokensDeAcionamento([hashtable]$P) {
     $iaLista = @($P.IaLista)
     $semCusto = $P.Custo -eq 'nao'
+    $reducao = $P.Custo -eq 'reducao'
     return @{
         ID = $P.Id; TOPICO = $P.TopicoSlug; JIRA = $P.Jira.ToUpperInvariant(); JIRA_SLUG = $P.JiraSlug; JIRA_URL = $P.JiraUrl
         JIRA_RELACIONADOS = (ConvertTo-ListaInline ($P.JiraRelacionados | ForEach-Object { $_.ToUpperInvariant() }))
         ACIONADO_POR = $P.AcionadoPor; RESPONSAVEL = $P.Responsavel; CATEGORIA = $P.Categoria; AMBIENTE = $P.Ambiente
         IA = (ConvertTo-ListaInline $iaLista); IA_PRIMEIRA = $(if ($iaLista.Count) { $iaLista[0] } else { 'nao-identificada' })
-        CUSTO = $P.Custo; DATA = $P.Data
+        CUSTO = $P.Custo; CUSTO_TEXTO = (Get-CustoTexto $P.Custo); DATA = $P.Data
         # 09
         TITLE = "$($P.TopicoSlug) - $($P.Jira.ToUpperInvariant())"; CATEGORY = $P.Categoria; SERVICE = $P.TopicoSlug; SYSTEM = 'não identificado'
         ENVIRONMENT = $P.Ambiente; PERIOD = $P.Data; OWNER = $P.Responsavel; ACIONAMENTO = $P.Id; ACTION_PATH = "acionamentos/$($P.Id)"
@@ -297,8 +309,8 @@ function New-TokensDeAcionamento([hashtable]$P) {
         STATUS_INTERNO = 'IN_PROGRESS'; FINAL_STATUS = 'IN_PROGRESS'; ENCERRAMENTO_APROVADO = 'NAO'; HUMAN_ACTION_REQUIRED = 'NONE'
         # 10 e 11
         DESCRICAO_RELATORIO = 'Relatório do acionamento DevOps'
-        CUSTO_RESUMO = $(if ($semCusto) { 'Sem impacto de custo identificado.' } else { 'Custo a definir: preencher este relatório antes de criar ou contratar qualquer recurso.' })
+        CUSTO_RESUMO = $(if ($semCusto) { 'Sem impacto de custo identificado.' } elseif ($reducao) { 'Redução de custo: preencher a economia (antes e depois, período e fonte).' } else { 'Custo a definir: preencher este relatório antes de criar ou contratar qualquer recurso.' })
         BANNER_CLASSE = $(if ($semCusto) { 'status-neutral' } else { 'status-warning' })
-        APROVACAO_STATUS = $(if ($semCusto) { 'não necessária' } else { 'pendente' })
+        APROVACAO_STATUS = $(if ($semCusto -or $reducao) { 'não necessária' } else { 'pendente' })
     }
 }

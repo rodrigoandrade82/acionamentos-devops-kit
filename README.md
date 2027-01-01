@@ -65,12 +65,14 @@ Relatórios gerados a partir dos casos fictícios abaixo.
 |---|---|
 | `acionamentos/` | Um caso por pasta e o `INDEX.md`, gerado por script |
 | `base-conhecimento/` | O que serve para outros casos, já sanitizado |
-| `templates/` | Modelos dos arquivos |
+| `templates/` | [Modelos dos arquivos](templates/README.md) |
 | `scripts/` | Automação e validação |
 | `docs/` | [Manual de uso](docs/manual.md), evidências, promoção à base, auditoria e relatório mensal |
 | `auditorias/`, `relatorios/` | Revisões e relatórios gerados |
 
 ## Scripts
+
+Comandos e modo de simulação de cada um: [scripts/README.md](scripts/README.md).
 
 | Script | Para que serve |
 |---|---|
@@ -82,7 +84,7 @@ Relatórios gerados a partir dos casos fictícios abaixo.
 | `reabrir-acionamento` | Reabre um caso |
 | `sincronizar-acionamentos` | Atualiza o `INDEX.md` |
 | `gerar-relatorios`, `ultimo-dia-util` | Relatório mensal |
-| `fechamento-semanal` | Checklist da semana; use `-SemOrca` se você não usa o Orca |
+| `fechamento-semanal` | Checklist da semana |
 | `doctor`, `instalar-hooks`, `tests/smoke` | Ambiente e testes |
 
 ## Personalização

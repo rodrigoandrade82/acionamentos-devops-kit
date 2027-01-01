@@ -130,7 +130,7 @@ A IA acelera a leitura e a escrita; a responsabilidade continua com a pessoa:
 |---|---|
 | A cada etapa | Atualizar o `08-retomada.md` |
 | Segunda-feira | Criar a branch `docs/atualizacao-semanal-AAAA-wNN` |
-| Sexta-feira | Rodar `./scripts/fechamento-semanal.ps1 -SemOrca`, resolver as pendências e abrir ou atualizar o PR |
+| Sexta-feira | Rodar `./scripts/fechamento-semanal.ps1`, resolver as pendências e abrir ou atualizar o PR |
 | Fim do mês | Gerar o [relatório mensal](relatorio-mensal.md) e revisar os casos parados |
 | Quando um problema se repete | Promover o aprendizado à [base de conhecimento](promocao-base-conhecimento.md) |
 

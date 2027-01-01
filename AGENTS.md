@@ -154,7 +154,7 @@ semana só ficam visíveis no GitHub depois do push de sexta-feira. Não envie e
 **Checklist de sexta-feira.** `scripts/fechamento-semanal.ps1` localiza o worktree da branch semanal e gera o checklist
 do passo 3: casos alterados, validadores, sanitização e sincronização em simulação, numeração dos arquivos e `ia:` sem
 linha no Registro de IA do `08`. É somente leitura. Com `-Detectar`, informa se há trabalho em andamento no worktree
-(sessões ativas do Orca ou arquivos não commitados; código 3). Nesse caso, quem roda o fechamento, pessoa ou bot,
+(arquivos não commitados e, com `-ComOrca`, sessões ativas do Orca; código 3). Nesse caso, quem roda o fechamento, pessoa ou bot,
 pergunta antes de seguir e, sem resposta, não executa. Aplicar a sanitização, o `INDEX.md`, o commit, o push e marcar
 o PR como pronto continuam sendo ações humanas.
 

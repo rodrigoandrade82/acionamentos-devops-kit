@@ -60,6 +60,9 @@ try {
     $r = Rodar 'criar-acionamento.ps1' @('-Topico', 'reducao-teste', '-Jira', 'DEMO-910', '-Custo', 'reducao', '-AcionadoPor', 'Teste', '-Responsavel', 'Teste', '-RootPath', $aci, '-Data', '2026-11-03')
     $dirRed = Join-Path $aci '2026-11-03_reducao-teste_demo-910'
     Confirmar ($r.Codigo -eq 0 -and (Get-Frontmatter (Join-Path $dirRed '01-problema.md')).Campos['custo'] -eq 'reducao') 'criar aceita -Custo reducao'
+    $h10 = Read-TextoUtf8 (Join-Path $dirRed '10-relatorio-custos.html'); $h11 = Read-TextoUtf8 (Join-Path $dirRed '11-relatorio-gerencial.html')
+    Confirmar ($h10 -match 'Custo: redução<' -and $h10 -match '>redução</span>' -and $h11 -match '>redução</span>' -and "$h10$h11" -notmatch '>reducao<|CUSTO_TEXTO') '10 e 11 mostram o custo com acento'
+    Confirmar ($h11 -match 'Aprovação: não necessária' -and $h10 -match 'preencher a economia') 'reducao não pede aprovação de gasto no 11'
     $r = Rodar 'validate-acionamentos.ps1' @('-CasePath', $dirRed)
     Confirmar ($r.Codigo -eq 0 -and $r.Saida -match 'WARNING:.*PREENCHER.*reducao') 'reducao com 10 e 11 por preencher só avisa enquanto o caso está aberto'
     Set-CampoFrontmatter (Join-Path $dirRed '01-problema.md') 'situacao' 'encerrado'
@@ -429,9 +432,11 @@ try {
     $null = & git -C $fs init -q -b main 2>&1
     $null = & git @gitFs add -A 2>&1; $null = & git @gitFs commit -q -m base 2>&1
     $null = & git @gitFs switch -q -c docs/atualizacao-semanal-2026-w48 2>&1
-    $argsFs = @('-Worktree', $fs, '-Semana', '2026-w48', '-SemOrca')
+    $argsFs = @('-Worktree', $fs, '-Semana', '2026-w48')
     $r = Rodar 'fechamento-semanal.ps1' ($argsFs + '-Detectar')
     Confirmar ($r.Codigo -eq 0 -and ($r.Saida | ConvertFrom-Json).emAndamento -eq $false) 'fechamento -Detectar retorna livre sem alterações locais'
+    $r = Rodar 'fechamento-semanal.ps1' ($argsFs + @('-Detectar', '-SemOrca'))
+    Confirmar ($r.Codigo -eq 0) 'fechamento ainda aceita -SemOrca'
     $null = Rodar 'criar-acionamento.ps1' @('-Topico', 'fechamento', '-Jira', 'OPS-9001', '-Ia', 'codex,claude', '-Custo', 'nao', '-AcionadoPor', 'Teste', '-Responsavel', 'Teste', '-RootPath', (Join-Path $fs 'acionamentos'), '-Data', '2026-11-27')
     $r = Rodar 'fechamento-semanal.ps1' ($argsFs + '-Detectar')
     $det = $r.Saida | ConvertFrom-Json
@@ -451,7 +456,7 @@ try {
     $null = & git @gitFs add -A 2>&1; $null = & git @gitFs commit -q -m 'nove preenchido' 2>&1
     $r = Rodar 'fechamento-semanal.ps1' $argsFs
     Confirmar ($r.Saida -match 'Todos os casos alterados t.* o 09 preenchido' -and $r.Saida -notmatch '09 em branco') 'fechamento não aponta o 09 depois de preenchido'
-    $r = Rodar 'fechamento-semanal.ps1' @('-Worktree', (Join-Path $base 'nao-existe'), '-SemOrca', '-Detectar')
+    $r = Rodar 'fechamento-semanal.ps1' @('-Worktree', (Join-Path $base 'nao-existe'), '-Detectar')
     Confirmar ($r.Codigo -eq 2) 'fechamento retorna erro (código 2) sem worktree'
 }
 finally {
