@@ -13,14 +13,16 @@ Modos:
   indeterminado (peça confirmação humana antes de executar o fechamento), 2 = erro (worktree não encontrado).
 - padrão: gera o checklist. Código de saída 0 = sem pendência bloqueante, 1 = há pendências, 2 = erro.
 
-Sinais de trabalho em andamento: sessões do Orca no worktree com estado working, blocked ou waiting; arquivos não
-commitados no worktree. Se o Orca não responder, o resultado é indeterminado (trate como em andamento).
+Sinal de trabalho em andamento: arquivos não commitados no worktree. Quem usa o Orca pode incluir também as sessões de
+agente (estado working, blocked ou waiting) com -ComOrca; se ele não responder, o resultado é indeterminado (trate como em
+andamento). -SemOrca é aceito só por compatibilidade: não consultar o Orca já é o padrão.
 
 .EXAMPLE
 .\scripts\fechamento-semanal.ps1 -Detectar
 .\scripts\fechamento-semanal.ps1
 .\scripts\fechamento-semanal.ps1 -Semana 2026-w48
-.\scripts\fechamento-semanal.ps1 -Worktree C:\caminho\do\worktree -SemOrca
+.\scripts\fechamento-semanal.ps1 -Worktree C:\caminho\do\worktree
+.\scripts\fechamento-semanal.ps1 -ComOrca
 #>
 #Requires -Version 7.0
 [CmdletBinding()]
@@ -29,6 +31,7 @@ param(
     [string]$Worktree,
     [string]$Base = 'main',
     [switch]$Detectar,
+    [switch]$ComOrca,
     [switch]$SemOrca,
     [string[]]$IgnorarSessao = @()
 )
@@ -37,6 +40,7 @@ $ErrorActionPreference = 'Stop'
 $utf8 = [System.Text.UTF8Encoding]::new($false)
 [Console]::OutputEncoding = $utf8
 $OutputEncoding = $utf8
+$usarOrca = $ComOrca -and -not $SemOrca
 
 # --- Localização do worktree da semana ----------------------------------------------------------
 if (-not $Semana) {
@@ -76,7 +80,7 @@ $scriptsWt = Join-Path $Worktree 'scripts'
 
 # --- Detecção de trabalho em andamento ----------------------------------------------------------
 function Get-SessoesAtivas {
-    if ($SemOrca) { return @{ Consultado = $false; Erro = $null; Sessoes = @() } }
+    if (-not $usarOrca) { return @{ Consultado = $false; Erro = $null; Sessoes = @() } }
     if (-not (Get-Command orca -ErrorAction SilentlyContinue)) { return @{ Consultado = $false; Erro = 'CLI orca não encontrado'; Sessoes = @() } }
     try {
         $json = (& orca agent list --worktree "path:$($Worktree.Replace('\', '/'))" --json 2>$null | Out-String) | ConvertFrom-Json
@@ -92,7 +96,7 @@ function Get-SessoesAtivas {
 $git = @('-C', $Worktree, '-c', 'core.quotepath=off')
 $naoCommitados = @(& git @git status --porcelain --untracked-files=all 2>$null | Where-Object { $_ })
 $orca = Get-SessoesAtivas
-$indeterminado = -not $SemOrca -and -not $orca.Consultado
+$indeterminado = $usarOrca -and -not $orca.Consultado
 $emAndamento = ($orca.Sessoes.Count -gt 0) -or ($naoCommitados.Count -gt 0)
 
 if ($Detectar) {
@@ -136,10 +140,9 @@ if ($branchAtual -ne $branchEsperada) {
 # 1) Trabalho em andamento (informativo; a decisão de seguir é humana)
 Add-Linha
 Add-Linha '## 1. Trabalho em andamento'
-if ($SemOrca) { Add-Linha '- Sessões do Orca: não consultadas (-SemOrca).' }
-elseif ($indeterminado) { Add-Linha "- Sessões do Orca: não verificadas ($($orca.Erro))." }
+if ($indeterminado) { Add-Linha "- Sessões do Orca: não verificadas ($($orca.Erro))." }
 elseif ($orca.Sessoes.Count) { foreach ($s in $orca.Sessoes) { Add-Linha "- Sessão ativa: $($s.agente) / $($s.estado) / $($s.titulo)" } }
-else { Add-Linha '- Nenhuma sessão de agente ativa no worktree.' }
+elseif ($usarOrca) { Add-Linha '- Nenhuma sessão de agente ativa no worktree.' }
 Add-Linha ("- Arquivos não commitados: {0}" -f $naoCommitados.Count)
 $naoCommitados | Select-Object -First 20 | ForEach-Object { Add-Linha "  - ``$_``" }
 if ($emAndamento -or $indeterminado) { $pendencias.Add('há trabalho em andamento ou não verificado: o checklist pode estar incompleto') }

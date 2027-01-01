@@ -84,7 +84,7 @@ function New-Relatorio([string]$Titulo, [object[]]$Linhas) {
     $comReducao = @($Linhas | Where-Object { $_.Custo -eq 'reducao' }).Count
     $corpo = foreach ($l in $Linhas) {
         $jiraHtml = if (Test-ChaveJira ([string]$l.Jira)) { if ($l.JiraUrl -match '^https?://') { '<a href="{0}">{1}</a>' -f (ConvertTo-Html $l.JiraUrl), (ConvertTo-Html (Get-JiraTexto $l)) } else { ConvertTo-Html (Get-JiraTexto $l) } } else { '—' }
-        '<tr><td>{0}</td><td>{1}</td><td>{2}</td><td>{3}</td><td>{4}</td><td>{5}</td><td>{6}</td><td>{7}</td><td>{8}</td><td>{9}</td></tr>' -f (ConvertTo-Html $l.Id), (ConvertTo-Html $l.Situacao), $jiraHtml, (ConvertTo-Html $l.Solicitante), (ConvertTo-Html $l.Responsavel), (ConvertTo-Html $l.Categoria), (ConvertTo-Html $l.Ambiente), (ConvertTo-Html $l.Custo), (ConvertTo-Html $l.Abertura), (ConvertTo-Html $(if ($l.Resumo) { $l.Resumo } else { '—' }))
+        '<tr><td>{0}</td><td>{1}</td><td>{2}</td><td>{3}</td><td>{4}</td><td>{5}</td><td>{6}</td><td>{7}</td><td>{8}</td><td>{9}</td></tr>' -f (ConvertTo-Html $l.Id), (ConvertTo-Html $l.Situacao), $jiraHtml, (ConvertTo-Html $l.Solicitante), (ConvertTo-Html $l.Responsavel), (ConvertTo-Html $l.Categoria), (ConvertTo-Html $l.Ambiente), (ConvertTo-Html (Get-CustoTexto $l.Custo)), (ConvertTo-Html $l.Abertura), (ConvertTo-Html $(if ($l.Resumo) { $l.Resumo } else { '—' }))
     }
     return @"
 <!doctype html>
