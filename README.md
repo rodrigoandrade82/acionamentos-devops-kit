@@ -101,6 +101,8 @@ licença [PolyForm Noncommercial 1.0.0](LICENSE).
 [rodrigo.andrade@rfsacloudops.com.br](mailto:rodrigo.andrade@rfsacloudops.com.br). Ajudamos com o licenciamento, a
 implantação, as adaptações e o treinamento.
 
+Veja o que muda entre a [versão de estudo e a comercial](docs/versoes.md).
+
 ## Contribuir
 
 Sugestões e problemas são bem-vindos nas issues. Como o kit também tem licença comercial, combine antes de enviar um PR.
